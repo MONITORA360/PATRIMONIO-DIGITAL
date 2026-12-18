@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monitora360.github.io/patrimonio-digital/sitemap.xml
+Sitemap: https://monitora360.github.io/PATRIMONIO-DIGITAL/sitemap.xml
