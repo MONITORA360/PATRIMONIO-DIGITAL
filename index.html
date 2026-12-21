@@ -1,16 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#8B0000">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
-    });
-  });
-</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,6 +8,7 @@
 <link rel="canonical" href="https://monitora360.github.io/PATRIMONIO-DIGITAL/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#012169">
+<link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="MONITORA">
 <meta property="og:title" content="Tu empresa merece un patrimonio digital propio | MONITORA">
 <meta property="og:description" content="Páginas web profesionales y responsivas para pymes de Latinoamérica. Seis módulos independientes o paquete integral.">
@@ -54,12 +44,16 @@ details[open] .pl{transform:rotate(45deg)}
 :focus-visible{outline:3px solid #CA102E;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-</head>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/PATRIMONIO-DIGITAL/sw.js');
-  }
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
+    });
+  });
 </script>
+</head>
 <body class="bg-white">
 <div id="bar" class="fixed top-0 left-0 h-1 bg-red z-[70] w-0"></div>
 
