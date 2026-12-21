@@ -1,0 +1,21 @@
+{
+  "name": "Patrimonio Digital - MONITORA",
+  "short_name": "Patrimonio",
+  "start_url": "/PATRIMONIO-DIGITAL/",
+  "scope": "/PATRIMONIO-DIGITAL/",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#8B0000",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
