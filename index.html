@@ -9,6 +9,38 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#012169">
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="icon" type="image/png" href="icono-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Patrimonio">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function (OneSignal) {
+  await OneSignal.init({
+    appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
+    serviceWorkerPath: "PATRIMONIO-DIGITAL/sw.js",
+    serviceWorkerParam: { scope: "/PATRIMONIO-DIGITAL/" }
+  });
+  const btn = document.getElementById('club-btn');
+  const msg = document.getElementById('club-msg');
+  if (!OneSignal.Notifications.isPushSupported()) return;
+  const pintar = () => {
+    const activo = OneSignal.User.PushSubscription.optedIn;
+    btn.disabled = activo;
+    btn.textContent = activo ? '✓ AVISOS ACTIVADOS' : 'ACTIVAR AVISOS';
+    if (activo) msg.textContent = '¡Listo! Te avisaremos de novedades y beneficios.';
+  };
+  pintar();
+  OneSignal.User.PushSubscription.addEventListener('change', pintar);
+  if (new URLSearchParams(location.search).get('origen') === 'qr') OneSignal.User.addTag('origen', 'qr');
+  btn.onclick = async () => {
+    await OneSignal.User.PushSubscription.optIn();
+    if (Notification.permission === 'denied') msg.textContent = 'Las notificaciones están bloqueadas. Actívalas en los ajustes del navegador para este sitio.';
+    pintar();
+  };
+});
+</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="MONITORA">
 <meta property="og:title" content="Tu empresa merece un patrimonio digital propio | MONITORA">
 <meta property="og:description" content="Páginas web profesionales y responsivas para pymes de Latinoamérica. Seis módulos independientes o paquete integral.">
@@ -44,15 +76,6 @@ details[open] .pl{transform:rotate(45deg)}
 :focus-visible{outline:3px solid #CA102E;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
-    });
-  });
-</script>
 </head>
 <body class="bg-white">
 <div id="bar" class="fixed top-0 left-0 h-1 bg-red z-[70] w-0"></div>
@@ -96,6 +119,26 @@ details[open] .pl{transform:rotate(45deg)}
 </section>
 
 <div class="bg-navy text-white py-4 overflow-hidden"><div class="mq fd text-xl font-bold" id="mq"></div></div>
+
+<!-- CLUB DE AVISOS -->
+<section id="club" class="scroll-mt-20 px-4 pt-16">
+ <div class="max-w-3xl mx-auto bg-navy text-white rounded-3xl p-7 sm:p-10 text-center shadow-xl">
+  <h2 class="text-3xl font-extrabold">Recibe nuestras novedades en tu celular</h2>
+  <p class="mt-3 text-white/90">Activa los avisos y entérate de promociones, consejos y beneficios. Es gratis y puedes desactivarlos cuando quieras.</p>
+  <button id="club-btn" type="button" class="btn mt-6 bg-red text-white font-bold px-8 py-4 rounded-full">ACTIVAR AVISOS</button>
+  <p id="club-msg" role="status" class="mt-4 text-sm"></p>
+ </div>
+</section>
+<script>
+(function () {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const btn = document.getElementById('club-btn'), msg = document.getElementById('club-msg');
+  if (ios && !instalada) msg.textContent = 'En iPhone o iPad: abre esta página en Safari, toca Compartir, elige “Agregar a inicio”, abre el ícono nuevo y activa los avisos.';
+  btn.onclick = () => { if (!msg.textContent) msg.textContent = 'No fue posible activar los avisos en este navegador. Prueba con Chrome o Safari y sin bloqueador de anuncios.'; };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/PATRIMONIO-DIGITAL/sw.js', { scope: '/PATRIMONIO-DIGITAL/' }).catch(console.error);
+})();
+</script>
 
 <!-- PROBLEMA -->
 <section id="problema" class="py-20 max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
@@ -239,7 +282,7 @@ details[open] .pl{transform:rotate(45deg)}
  <div class="max-w-6xl mx-auto grid gap-3">
   <img src="logom.jpg" alt="MONITORA" class="h-14 w-auto">
   <p><b>Condiciones comerciales.</b> Valores publicados en USD. La cotización final se confirma tras validar alcance, país, idioma, cobertura fotográfica e integraciones. Forma de pago: 50% al aprobar los módulos seleccionados y 50% contra entrega y publicación. El primer año de dominio y alojamiento se incluye solo con el módulo 2 o el paquete integral. El cliente entrega información veraz y aprueba los contenidos técnicos, especialmente en sectores regulados. Pauta publicitaria, gestión mensual de redes, SEO recurrente, licencias de terceros, traducciones profesionales y desarrollos especiales no están incluidos salvo cotización expresa. Los resultados de tráfico, posicionamiento, contactos, reservas y ventas no están garantizados.</p>
-  <p id="priv"><b>Aviso de privacidad.</b> Los datos del formulario se usan únicamente para responder tu solicitud y no se publican. Puedes pedir su eliminación escribiendo a felipe.moreno@monitora.com.co.</p>
+  <p id="priv"><b>Aviso de privacidad.</b> Los datos del formulario se usan únicamente para responder tu solicitud y no se publican. Si activas los avisos, usamos el servicio OneSignal para enviarte notificaciones; puedes desactivarlas desde tu navegador. Puedes pedir su eliminación escribiendo a felipe.moreno@monitora.com.co.</p>
   <p>© <span id="yr"></span> MONITORA | Arquitectos de decisiones · www.monitora.com.co</p>
  </div>
 </footer>
@@ -251,7 +294,7 @@ details[open] .pl{transform:rotate(45deg)}
 const $=s=>document.querySelector(s),WA='573147911387';
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const IMG=(f,a,c='')=>`<div class="ph ${c}"><img src="${f}" alt="${a}" loading="lazy" onerror="this.remove()"></div>`;
-const nav=[['soluciones','Soluciones'],['sectores','Sectores'],['precios','Planes y precios'],['proceso','Cómo trabajamos'],['faq','Preguntas frecuentes'],['contacto','Contacto']];
+const nav=[['club','Avisos'],['soluciones','Soluciones'],['sectores','Sectores'],['precios','Planes y precios'],['proceso','Cómo trabajamos'],['faq','Preguntas frecuentes'],['contacto','Contacto']];
 $('#links').innerHTML=nav.map(([h,t])=>`<a href="#${h}" class="hover:text-red transition">${t}</a>`).join('');
 $('#mob').innerHTML=nav.map(([h,t])=>`<a href="#${h}" class="py-2 border-b border-navy/10">${t}</a>`).join('');
 $('#burger').onclick=()=>$('#mob').classList.toggle('hidden');$('#mob').onclick=()=>$('#mob').classList.add('hidden');
