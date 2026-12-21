@@ -140,6 +140,30 @@ details[open] .pl{transform:rotate(45deg)}
 })();
 </script>
 
+<script>
+/* Diagnóstico: solo se ve al abrir la página con ?diag=1 */
+if (new URLSearchParams(location.search).get('diag') === '1') addEventListener('load', () => {
+  const box = document.createElement('pre');
+  box.style.cssText = 'white-space:pre-wrap;word-break:break-all;text-align:left;margin-top:16px;font-size:12px';
+  document.getElementById('club-msg').after(box);
+  const errores = [];
+  addEventListener('unhandledrejection', e => errores.push(String(e.reason && e.reason.message || e.reason)));
+  setInterval(async () => {
+    const s = window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription;
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration('/PATRIMONIO-DIGITAL/') : null;
+    box.textContent = [
+      'Permiso: ' + (window.Notification ? Notification.permission : 'no disponible'),
+      'Service worker: ' + (reg && reg.active ? reg.active.scriptURL : 'no activo'),
+      'OneSignal cargado: ' + (s ? 'sí' : 'no'),
+      'Suscrito: ' + (s ? s.optedIn : '-'),
+      'ID: ' + (s && s.id || 'sin ID'),
+      'Token: ' + (s && s.token ? 'sí' : 'no'),
+      'Errores: ' + (errores.join(' | ') || 'ninguno')
+    ].join('\n');
+  }, 2000);
+});
+</script>
+
 <!-- PROBLEMA -->
 <section id="problema" class="py-20 max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
  <div class="rv">
