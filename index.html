@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8B0000">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,6 +46,11 @@ details[open] .pl{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/PATRIMONIO-DIGITAL/sw.js');
+  }
+</script>
 <body class="bg-white">
 <div id="bar" class="fixed top-0 left-0 h-1 bg-red z-[70] w-0"></div>
 
