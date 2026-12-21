@@ -16,12 +16,26 @@
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.osLog = [];
+window.osInicio = 'no completado';
+['error', 'warn'].forEach(tipo => {
+  const original = console[tipo].bind(console);
+  console[tipo] = (...a) => { osLog.push(a.map(x => String(x && x.message || x)).join(' ').slice(0, 300)); original(...a); };
+});
+addEventListener('unhandledrejection', e => osLog.push(String(e.reason && e.reason.message || e.reason)));
 OneSignalDeferred.push(async function (OneSignal) {
-  await OneSignal.init({
-    appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
-    serviceWorkerPath: "PATRIMONIO-DIGITAL/sw.js",
-    serviceWorkerParam: { scope: "/PATRIMONIO-DIGITAL/" }
-  });
+  try {
+    await OneSignal.init({
+      appId: "baddf478-12ed-4a2b-8cff-8ed588b5a051",
+      serviceWorkerPath: "PATRIMONIO-DIGITAL/sw.js",
+      serviceWorkerParam: { scope: "/PATRIMONIO-DIGITAL/" }
+    });
+    osInicio = 'completado';
+  } catch (e) {
+    osInicio = 'falló';
+    console.error(e);
+    return;
+  }
   const btn = document.getElementById('club-btn');
   const msg = document.getElementById('club-msg');
   if (!OneSignal.Notifications.isPushSupported()) return;
@@ -158,7 +172,8 @@ if (new URLSearchParams(location.search).get('diag') === '1') addEventListener('
       'Suscrito: ' + (s ? s.optedIn : '-'),
       'ID: ' + (s && s.id || 'sin ID'),
       'Token: ' + (s && s.token ? 'sí' : 'no'),
-      'Errores: ' + (errores.join(' | ') || 'ninguno')
+      'Inicio: ' + window.osInicio,
+      'Errores: ' + (window.osLog.concat(errores).slice(-5).join(' | ') || 'ninguno')
     ].join('\n');
   }, 2000);
 });
